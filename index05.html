@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swad Wallah | Premium Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff4757;
+            --primary-dark: #e04050;
+            --secondary: #2f3542;
+            --bg: #f8f9fa;
+            --white: #ffffff;
+            --gray: #747d8c;
+            --success: #2ed573;
+            --shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            --radius: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--secondary);
+            overflow-x: hidden;
+        }
+
+        /* --- EXISTING ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        /* --- HEADER & SEARCH --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            position: relative;
+            cursor: pointer;
+            background: #fff;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .icon-btn:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            border: 2px solid white;
+        }
+
+        /* Search Bar Dropdown */
+        .search-container {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 20px 5%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            z-index: 900;
+            display: none;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 2px solid #eee;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 2rem 5% 5rem;
+            min-height: 70vh;
+        }
+
+        .hero-text h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem; }
+        .hero-text span { color: var(--primary); }
+        .hero-img img { width: 100%; max-width: 500px; border-radius: var(--radius); filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.1)); }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255, 71, 87, 0.3); }
+
+        /* --- RESTAURANT LISTING --- */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+        }
+        .section-title span { color: var(--primary); }
+
+        .restaurant-section { padding: 4rem 5%; background: #fff; }
+        
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .rest-card {
+            background: var(--bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .rest-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+
+        .rest-img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .rest-info { padding: 1.5rem; }
+        
+        .rest-tags {
+            font-size: 0.8rem;
+            color: var(--gray);
+            margin: 5px 0 15px;
+        }
+
+        .rating-badge {
+            background: var(--success);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            margin-right: 10px;
+        }
+
+        /* --- MENU --- */
+        .menu-section { padding: 4rem 5%; }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: none;
+            background: white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-btn.active { background: var(--primary); color: white; }
+
+        .food-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .food-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .food-card:hover { transform: translateY(-10px); }
+
+        .food-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .rest-name-small {
+            font-size: 0.75rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .price { font-size: 1.3rem; font-weight: 800; }
+        .add-btn { background: var(--secondary); color: white; width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; }
+
+        /* --- LOGIN / CART MODALS --- */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            justify-content: flex-end;
+            z-index: 2000;
+        }
+        
+        /* Centered Modal for Login */
+        .overlay.center-mode { justify-content: center; align-items: center; }
+        .overlay.center-mode .sidebar { height: auto; border-radius: 20px; width: 400px; }
+
+        .sidebar {
+            background: white;
+            width: 400px;
+            height: 100%;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn { from{transform: translateX(100%)} to{transform: translateX(0)} }
+
+        .cart-items { flex: 1; overflow-y: auto; }
+        .cart-item { display: flex; align-items: center; margin-bottom: 1rem; background: #f8f9fa; padding: 10px; border-radius: 15px; }
+        .cart-item img { width: 50px; height: 50px; border-radius: 8px; margin-right: 15px; }
+
+        /* Auth Form Styles */
+        .auth-tabs { display: flex; margin-bottom: 20px; border-bottom: 1px solid #eee; }
+        .auth-tab { flex: 1; padding: 10px; background: none; border: none; font-weight: 600; cursor: pointer; color: var(--gray); }
+        .auth-tab.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.9rem; margin-bottom: 5px; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        
+        /* --- TRACKING --- */
+        .track-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 3000; display: none; align-items: center; justify-content: center; }
+        .track-modal { background: white; padding: 2.5rem; border-radius: 20px; width: 90%; max-width: 500px; text-align: center; }
+        .track-steps { margin: 30px 0; display: flex; justify-content: space-between; position: relative; }
+        .track-steps::before { content: ''; position: absolute; top: 15px; left: 0; width: 100%; height: 4px; background: #eee; z-index: 1; }
+        .progress-line { position: absolute; top: 15px; left: 0; width: 0%; height: 4px; background: var(--success); z-index: 2; transition: 2s ease; }
+        .step { position: relative; z-index: 3; background: #eee; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; transition: 0.5s; }
+        .step.active { background: var(--success); color: white; }
+        .step-label { position: absolute; top: 45px; font-size: 0.7rem; width: 80px; left: -22px; font-weight: 600; color: var(--gray); }
+
+        /* --- FOOTER --- */
+        footer { background: var(--secondary); color: white; padding: 4rem 5% 2rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+        .footer-col h3 { margin-bottom: 1.5rem; color: var(--primary); }
+        .footer-col p, .footer-col li { color: #bdc3c7; list-style: none; margin-bottom: 10px; font-size: 0.9rem; }
+        .social-links { display: flex; gap: 15px; margin-top: 15px; }
+        .social-links a { color: white; font-size: 1.2rem; transition: 0.3s; }
+        .social-links a:hover { color: var(--primary); }
+        .footer-bottom { border-top: 1px solid #3d4655; padding-top: 2rem; text-align: center; font-size: 0.8rem; color: #bdc3c7; }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .sidebar { width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="#" class="logo">Swad<span>Wallah</span></a>
+        <div class="header-icons">
+            <div class="icon-btn" onclick="toggleSearch()">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="icon-btn" onclick="openLogin()">
+                <i class="fas fa-user" id="user-icon"></i>
+            </div>
+            <div class="icon-btn" id="cart-btn" onclick="openCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="search-container" id="search-bar">
+        <input type="text" class="search-input" id="search-input" placeholder="Search for food (e.g. Burger, Pizza) or Restaurants...">
+    </div>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Swad<br><span>Sidha Ghar Tak</span></h1>
+            <p>Order from top local restaurants in Noida & Delhi. Hot meals delivered to your doorstep in 30 minutes.</p>
+            <a href="#restaurants" class="btn">Explore Restaurants</a>
+        </div>
+        <div class="hero-img">
+            <img src="https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Burger">
+        </div>
+    </section>
+
+    <section class="restaurant-section" id="restaurants">
+        <h2 class="section-title">Top <span>Restaurants</span></h2>
+        <div class="restaurant-grid" id="restaurant-grid">
+            </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <h2 class="section-title" id="menu-title">Curated <span>Menu</span></h2>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All Items</button>
+            <button class="filter-btn" data-filter="burger">Burgers</button>
+            <button class="filter-btn" data-filter="pizza">Pizza</button>
+            <button class="filter-btn" data-filter="dessert">Dessert</button>
+        </div>
+        <div class="food-container">
+            </div>
+    </section>
+
+    <div class="overlay center-mode" id="login-overlay">
+        <div class="sidebar">
+            <div style="display:flex; justify-content:flex-end;"><i class="fas fa-times" style="cursor:pointer" onclick="closeLogin()"></i></div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuth('login')">Login</button>
+                <button class="auth-tab" onclick="switchAuth('register')">Register</button>
+            </div>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="user@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="******" required>
+                </div>
+                <button type="submit" class="btn" style="width:100%">Login</button>
+            </form>
+
+            <form id="register-form" style="display:none">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="user@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="******" required>
+                </div>
+                <button type="submit" class="btn" style="width:100%">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="overlay" id="cart-overlay">
+        <div class="sidebar">
+            <div style="display:flex; justify-content:space-between; margin-bottom:2rem;">
+                <h3>Your Bag</h3>
+                <i class="fas fa-times" style="cursor:pointer" onclick="closeCart()"></i>
+            </div>
+            <div class="cart-items"></div>
+            <div style="padding-top:20px; border-top:1px solid #eee">
+                <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:1.2rem; margin-bottom:15px;">
+                    <span>Total</span>
+                    <span class="total-price">₹0</span>
+                </div>
+                <button class="btn" id="checkout-btn" style="width:100%">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="track-overlay" id="track-overlay">
+        <div class="track-modal">
+            <i class="fas fa-motorcycle" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+            <h2>Tracking Your Order</h2>
+            <p id="track-status">We are confirming your order...</p>
+
+            <div class="track-steps">
+                <div class="progress-line" id="progress-line"></div>
+                <div class="step active" id="s1"><i class="fas fa-check"></i><span class="step-label">Confirmed</span></div>
+                <div class="step" id="s2"><i class="fas fa-utensils"></i><span class="step-label">Cooking</span></div>
+                <div class="step" id="s3"><i class="fas fa-bicycle"></i><span class="step-label">Out for Delivery</span></div>
+                <div class="step" id="s4"><i class="fas fa-home"></i><span class="step-label">Arrived</span></div>
+            </div>
+
+            <button class="btn" onclick="closeTrack()" style="margin-top:40px; background:var(--secondary)">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Swad wallah</h3>
+                <p>Bringing the best tastes of India straight to your dining table with speed and love.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li>About Us</li>
+                    <li>Available Cities</li>
+                    <li>Become a Partner</li>
+                    <li>Terms of Service</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Sector 62, Noida, UP, India</p>
+                <p><i class="fas fa-phone"></i> +91 XXXXXXXXXX</p>
+                <p><i class="fas fa-envelope"></i> support@cravebites.in</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 CraveBites Food Technologies Pvt Ltd. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA ---
+        const restaurants = [
+            { id: 101, name: "Burger King", tags: "American • Burgers", rating: "4.2", image: "https://images.pexels.com/photos/1199957/pexels-photo-1199957.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { id: 102, name: "La Pino'z Pizza", tags: "Italian • Pizza", rating: "4.5", image: "https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { id: 103, name: "Haldiram's", tags: "Indian • Sweets", rating: "4.8", image: "https://images.pexels.com/photos/2067428/pexels-photo-2067428.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        ];
+
+        const products = [
+            { id: 1, name: "Maharaja Veg Burger", price: 199, category: "burger", restId: 101, restName: "Burger King", image: "https://images.pexels.com/photos/1633578/pexels-photo-1633578.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { id: 2, name: "Paneer Tikka Pizza", price: 349, category: "pizza", restId: 102, restName: "La Pino'z Pizza", image: "https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { id: 3, name: "Gulab Jamun Cake", price: 149, category: "dessert", restId: 103, restName: "Haldiram's", image: "https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { id: 4, name: "Double Tandoori Burger", price: 249, category: "burger", restId: 101, restName: "Burger King", image: "https://images.pexels.com/photos/3219547/pexels-photo-3219547.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { id: 5, name: "Spicy Chicken Pizza", price: 499, category: "pizza", restId: 102, restName: "La Pino'z Pizza", image: "https://images.pexels.com/photos/4109111/pexels-photo-4109111.jpeg?auto=compress&cs=tinysrgb&w=400" },
+            { id: 6, name: "Kesar Kulfi Sundae", price: 120, category: "dessert", restId: 103, restName: "Haldiram's", image: "https://images.pexels.com/photos/1362534/pexels-photo-1362534.jpeg?auto=compress&cs=tinysrgb&w=400" }
+        ];
+
+        let cart = [];
+
+        // --- INIT ---
+        window.onload = () => {
+            renderRestaurants();
+            displayItems(products);
+        };
+
+        // --- RENDER FUNCTIONS ---
+        function renderRestaurants() {
+            const grid = document.getElementById('restaurant-grid');
+            grid.innerHTML = restaurants.map(r => `
+                <div class="rest-card" onclick="filterByRestaurant(${r.id}, '${r.name}')">
+                    <img src="${r.image}" class="rest-img" alt="${r.name}">
+                    <div class="rest-info">
+                        <div style="display:flex; justify-content:space-between; align-items:center">
+                            <h3>${r.name}</h3>
+                            <span class="rating-badge"><i class="fas fa-star"></i> ${r.rating}</span>
+                        </div>
+                        <p class="rest-tags">${r.tags}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function displayItems(items) {
+            const container = document.querySelector('.food-container');
+            if(items.length === 0) {
+                container.innerHTML = `<p style="text-align:center; width:100%; grid-column:1/-1;">No items found.</p>`;
+                return;
+            }
+            container.innerHTML = items.map(p => `
+                <div class="food-card">
+                    <img src="${p.image}" alt="${p.name}">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                        <div>
+                            <span class="rest-name-small">${p.restName}</span>
+                            <h4>${p.name}</h4>
+                            <p class="price">₹${p.price}</p>
+                        </div>
+                        <button class="add-btn" onclick="addToCart(${p.id})"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- SEARCH LOGIC ---
+        function toggleSearch() {
+            const bar = document.getElementById('search-bar');
+            bar.style.display = (bar.style.display === 'block') ? 'none' : 'block';
+            if(bar.style.display === 'block') document.getElementById('search-input').focus();
+        }
+
+        document.getElementById('search-input').addEventListener('keyup', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(term) || 
+                p.category.toLowerCase().includes(term) || 
+                p.restName.toLowerCase().includes(term)
+            );
+            
+            // Scroll to menu if not already there
+            if(window.scrollY < 500) window.location.href = "#menu";
+            
+            document.getElementById('menu-title').innerHTML = term ? `Search Results for "${term}"` : 'Curated <span>Menu</span>';
+            displayItems(filtered);
+        });
+
+        // --- FILTERING ---
+        function filterByRestaurant(restId, restName) {
+            const filtered = products.filter(p => p.restId === restId);
+            document.getElementById('menu-title').innerHTML = `Menu from <span>${restName}</span>`;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            displayItems(filtered);
+            window.location.href = "#menu";
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.onclick = (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                const cat = e.target.dataset.filter;
+                document.getElementById('menu-title').innerHTML = 'Curated <span>Menu</span>';
+                displayItems(cat === 'all' ? products : products.filter(p => p.category === cat));
+            }
+        });
+
+        // --- LOGIN / REGISTER LOGIC ---
+        function openLogin() { document.getElementById('login-overlay').style.display = 'flex'; }
+        function closeLogin() { document.getElementById('login-overlay').style.display = 'none'; }
+
+        function switchAuth(type) {
+            const btns = document.querySelectorAll('.auth-tab');
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+
+            if(type === 'login') {
+                btns[0].classList.add('active'); btns[1].classList.remove('active');
+                loginForm.style.display = 'block'; regForm.style.display = 'none';
+            } else {
+                btns[1].classList.add('active'); btns[0].classList.remove('active');
+                loginForm.style.display = 'none'; regForm.style.display = 'block';
+            }
+        }
+
+        document.getElementById('login-form').onsubmit = (e) => {
+            e.preventDefault();
+            alert("Login Successful!");
+            closeLogin();
+            document.getElementById('user-icon').style.color = 'var(--success)';
+        }
+
+        document.getElementById('register-form').onsubmit = (e) => {
+            e.preventDefault();
+            alert("Account Created Successfully! Please Login.");
+            switchAuth('login');
+        }
+
+        // --- CART LOGIC ---
+        function openCart() { document.getElementById('cart-overlay').style.display = 'flex'; }
+        function closeCart() { document.getElementById('cart-overlay').style.display = 'none'; }
+
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            const exists = cart.find(c => c.id === id);
+            if (exists) exists.qty++; else cart.push({ ...item, qty: 1 });
+            updateUI();
+            
+            // Animation for visual feedback
+            const cartIcon = document.querySelector('#cart-btn');
+            cartIcon.style.animation = "shake 0.5s";
+            setTimeout(() => cartIcon.style.animation = "", 500);
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            updateUI();
+        }
+
+        function updateUI() {
+            document.querySelector('.cart-count').innerText = cart.reduce((a, b) => a + b.qty, 0);
+            document.querySelector('.total-price').innerText = `₹${cart.reduce((a, b) => a + (b.price * b.qty), 0)}`;
+            document.querySelector('.cart-items').innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}">
+                    <div style="flex:1"><h6>${item.name}</h6><p>₹${item.price} x ${item.qty}</p></div>
+                    <i class="fas fa-trash" style="color:var(--primary); cursor:pointer" onclick="removeFromCart(${item.id})"></i>
+                </div>
+            `).join('');
+        }
+
+        // --- TRACKING LOGIC ---
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+            if (cart.length === 0) return alert("Add items first!");
+            closeCart();
+            document.getElementById('track-overlay').style.display = "flex";
+            startTracking();
+        });
+
+        function startTracking() {
+            const line = document.getElementById('progress-line');
+            const status = document.getElementById('track-status');
+            const steps = [
+                { p: '0%', text: 'Order Confirmed!', id: 's1' },
+                { p: '33%', text: 'Chef is preparing your meal...', id: 's2' },
+                { p: '66%', text: 'Rider is on the way!', id: 's3' },
+                { p: '100%', text: 'Enjoy your food! Rider has arrived.', id: 's4' }
+            ];
+
+            steps.forEach((step, i) => {
+                setTimeout(() => {
+                    line.style.width = step.p;
+                    status.innerText = step.text;
+                    document.getElementById(step.id).classList.add('active');
+                }, i * 3000);
+            });
+        }
+
+        function closeTrack() {
+            document.getElementById('track-overlay').style.display = "none";
+            cart = []; updateUI();
+            location.reload(); 
+        }
+    </script>
+</body>
+</html>
+
